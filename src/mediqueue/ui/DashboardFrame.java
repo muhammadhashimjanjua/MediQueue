@@ -23,12 +23,7 @@ import mediqueue.service.TriageService.QueuePolicy;
 import mediqueue.thread.QueueMonitorThread;
 import mediqueue.thread.QueuePolicySimulator;
 
-/**
- * MediQueue Main Dashboard.
- * Enhanced Modern Aesthetic Interface:
- * 1. Slot & Appointment Booking with Double-Booking check (Feature 1)
- * 2. Manchester Triage System (MTS) Check-In & Priority Queue with Anti-Starvation Fairness Rule (Feature 2)
- */
+
 public class DashboardFrame extends JFrame {
 
     private static final Color PRIMARY = new Color(0x0F766E);
@@ -50,6 +45,7 @@ public class DashboardFrame extends JFrame {
 
     // Booking Tab Components
     private final ModernTextField txtPatientName = new ModernTextField("Enter patient full name");
+  //  ModernTextField txtPatientPhone = new ModernTextField("e.g. 03001234567");
     private final JComboBox<Doctor> cmbDoctors = new JComboBox<Doctor>();
     private final ModernTextField txtDate = new ModernTextField("YYYY-MM-DD");
     private final JComboBox<String> cmbSlots = new JComboBox<String>();
@@ -69,6 +65,7 @@ public class DashboardFrame extends JFrame {
     // Triage Tab Components
     private final JComboBox<String> cmbPendingAppts = new JComboBox<String>();
     private final ModernTextField txtTriagePatient = new ModernTextField("Patient full name");
+  //  private ModernTextField txtTriageAge = new ModernTextField("e.g. 35");
     private final JComboBox<Doctor> cmbTriageDoctor = new JComboBox<Doctor>();
     private final JComboBox<TriageCategory> cmbTriageCategory = new JComboBox<TriageCategory>(TriageCategory.values());
     private final ModernTextField txtComplaint = new ModernTextField("e.g. Chest pain, high fever, dizziness");
@@ -142,7 +139,7 @@ public class DashboardFrame extends JFrame {
 
         tabs.addTab("  1. Slot & Appointment Booking  ", buildBookingTab());
         tabs.addTab("  2. Manchester Triage Check-In & Priority Queue  ", buildTriageTab());
-
+        // tabs.addTab("  3. London Triage Check-In & Priority Queue  ", buildTriageTab());
         root.add(tabs, BorderLayout.CENTER);
         setContentPane(root);
     }
@@ -171,7 +168,7 @@ public class DashboardFrame extends JFrame {
         header.setBorder(new EmptyBorder(12, 22, 12, 22));
 
         // Brand & Title
-        JPanel brand = new JPanel(new FlowLayout(FlowLayout.LEFT, 12, 0));
+        JPanel brand = new JPanel(new FlowLayout(FlowLayout.CENTER, 12, 0));
         brand.setOpaque(false);
 
         // Medical Cross Emblem Badge
@@ -240,7 +237,9 @@ public class DashboardFrame extends JFrame {
                 dispose();
             }
         });
-
+      //  StyledButton btnHelp = new StyledButton("Clinic Info", PRIMARY, PRIMARY_DARK, 6);
+      //  btnHelp.addActionListener(e -> JOptionPane.showMessageDialog(this, "MediQueue  - Open 24/7"));
+      //  right.add(btnHelp);
         right.add(pnlUserBadge);
         right.add(dbStatus);
         right.add(btnLogout);
@@ -265,7 +264,7 @@ public class DashboardFrame extends JFrame {
         pnlKpis.add(buildKpiCard("Scheduled", lblMetricScheduled, new Color(0x2563EB), "Pre-booked slots"));
         pnlKpis.add(buildKpiCard("Walk-In", lblMetricWalkIns, new Color(0xD97706), "Direct clinic arrivals"));
         pnlKpis.add(buildKpiCard("Active Doctors", new JLabel(String.valueOf(bookingService.getDoctors().size())), new Color(0x059669), "Available for slots"));
-
+       // pnlKpis.add(buildKpiCard("Clinic Status", new JLabel("OPEN"), Color.BLUE, "24/7 Emergency"));
         p.add(pnlKpis, BorderLayout.NORTH);
 
         // Center Content: Left Form + Right Table
@@ -356,7 +355,10 @@ public class DashboardFrame extends JFrame {
         int row = 0;
         c.gridy = row++; formBody.add(createFieldLabel("Patient Name", "Alphabet characters only"), c);
         c.gridy = row++; formBody.add(txtPatientName, c);
-
+       // txtPatientPhone.setPreferredSize(new Dimension(100, 36));
+       // c.insets = new Insets(4, 0, 3, 0);
+       // c.gridy = row++; formBody.add(createFieldLabel("Patient Phone", "Digits only"), c);
+       // c.gridy = row++; formBody.add(txtPatientPhone, c);        
         c.insets = new Insets(4, 0, 3, 0);
         c.gridy = row++; formBody.add(createFieldLabel("Select Doctor", "Choose physician"), c);
         c.gridy = row++; formBody.add(cmbDoctors, c);
@@ -519,7 +521,7 @@ public class DashboardFrame extends JFrame {
         pnlKpis.add(buildKpiCard("Critical (Cat 1-2)", lblMetricCritical, new Color(0xDC2626), "Immediate attention"));
         pnlKpis.add(buildKpiCard("Anti-Starvation Promoted", lblMetricPromoted, new Color(0xD97706), "Boosted by aging rule"));
         pnlKpis.add(buildKpiCard("Next In Line", lblMetricNextUp, new Color(0x059669), "Highest effective priority"));
-
+        // pnlKpis.add(buildKpiCard("Clinic Status", new JLabel("OPEN"), Color.BLUE, "24/7 Emergency"));
         p.add(pnlKpis, BorderLayout.NORTH);
 
         // Center Content: Left Triage Form + Right Live Priority Queue
@@ -577,6 +579,9 @@ public class DashboardFrame extends JFrame {
         c.insets = new Insets(3, 0, 2, 0);
         c.gridy = row++; formBody.add(createFieldLabel("Patient Name", "Alphabet characters only"), c);
         c.gridy = row++; formBody.add(txtTriagePatient, c);
+     //   txtTriageAge.setPreferredSize(new Dimension(100, 36));
+     //   c.gridy = row++; formBody.add(createFieldLabel("Patient Age", "Years"), c); 
+      //  c.gridy = row++; formBody.add(txtTriageAge, c);
 
         c.insets = new Insets(3, 0, 2, 0);
         c.gridy = row++; formBody.add(createFieldLabel("Assigned Doctor", "Physician on duty"), c);

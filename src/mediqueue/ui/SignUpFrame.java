@@ -8,14 +8,7 @@ import javax.swing.border.EmptyBorder;
 import mediqueue.auth.AuthService;
 import mediqueue.auth.AuthService.Role;
 
-/**
- * MediQueue modern aesthetic registration window with strict field typing:
- * - Full Name: Alphabet characters only.
- * - Phone Number: Numeric digits only.
- * - Username: Accepts both letters and numbers.
- * - Password: Authenticated with both letters and numbers required.
- * - Show / Hide password options on both fields.
- */
+
 public class SignUpFrame extends JFrame {
 
     private static final Color PRIMARY = new Color(0x0F766E);
@@ -32,7 +25,7 @@ public class SignUpFrame extends JFrame {
     private final ModernTextField txtPhone = new ModernTextField("e.g. 03001234567");
     private final ModernTextField txtUser = new ModernTextField("e.g. hashim123");
     private final JComboBox<Role> cmbRole = new JComboBox<Role>(Role.values());
-
+  // private final ModernTextField txtEmail = new ModernTextField("e.g. ali@gmail.com");
     private final ModernPasswordField txtPass = new ModernPasswordField("Enter password (letters & numbers)");
     private final ModernPasswordField txtConfirmPass = new ModernPasswordField("Confirm your password");
 
@@ -93,7 +86,7 @@ public class SignUpFrame extends JFrame {
         txtUser.setPreferredSize(fieldDim);
         txtPass.setPreferredSize(fieldDim);
         txtConfirmPass.setPreferredSize(fieldDim);
-
+       // txtEmail.setPreferredSize(fieldDim); 
         // 1. Alphabet Column: Only accepts alphabets (letters and spaces)
         txtFullName.setAlphabetOnly();
         txtFullName.setToolTipText("Alphabet only: Enter letters A-Z and spaces");
@@ -223,7 +216,13 @@ public class SignUpFrame extends JFrame {
         c.insets = new Insets(3, 0, 2, 0);
         c.gridy = row++; p.add(lblPhoneTitle, c);
         c.gridy = row++; p.add(txtPhone, c);
-
+        
+      //
+      //c.insets = new Insets(3, 0, 2, 0);
+        //c.gridy = row++; p.add(new JLabel("Email Address"), c);
+        //c.gridy = row++; p.add(txtEmail, c);  
+ 
+ 
         c.insets = new Insets(3, 0, 2, 0);
         c.gridy = row++; p.add(lblUserTitle, c);
         c.gridy = row++; p.add(txtUser, c);

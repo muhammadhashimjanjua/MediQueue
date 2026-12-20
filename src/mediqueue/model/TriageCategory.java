@@ -2,10 +2,7 @@ package mediqueue.model;
 
 import java.awt.Color;
 
-/**
- * Manchester Triage System (MTS) Categories 1 to 5.
- * Core triage model for MediQueue.
- */
+
 public enum TriageCategory {
     CATEGORY_1(1, "Category 1: Immediate / Resuscitation", 0, new Color(0xDC, 0x26, 0x26), "Red"),
     CATEGORY_2(2, "Category 2: Very Urgent", 10, new Color(0xEA, 0x58, 0x0C), "Orange"),

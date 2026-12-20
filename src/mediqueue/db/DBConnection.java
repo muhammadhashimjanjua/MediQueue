@@ -146,6 +146,7 @@ public class DBConnection {
                     + "(2, 'Dr. Ayesha Noor', 'Cardiology', 'Room 203', TRUE), "
                     + "(3, 'Dr. Bilal Tariq', 'Pediatrics', 'Room 105', TRUE), "
                     + "(4, 'Dr. Zainab Fatima', 'Emergency Medicine', 'ER-1', TRUE)";
+                    // + "(5, 'Dr. Usman Ali', 'Neurology', 'Room 302', TRUE)";
             stmt.executeUpdate(seedDoctors);
 
             initialized = true;

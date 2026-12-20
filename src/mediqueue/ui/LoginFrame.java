@@ -29,6 +29,7 @@ public class LoginFrame extends JFrame {
     private final JComboBox<Role> cmbRole = new JComboBox<Role>(Role.values());
     private final JCheckBox chkShow = new JCheckBox("Show password");
     private final StyledButton btnToggleShow = new StyledButton("Show", new Color(0xF3F4F6), new Color(0xE5E7EB), 8);
+       
 
     private final JPanel pnlError = new JPanel(new BorderLayout(6, 0));
     private final JLabel lblError = new JLabel(" ");
@@ -60,6 +61,7 @@ public class LoginFrame extends JFrame {
         JPanel root = new JPanel(new GridLayout(1, 2));
         root.add(new BrandPanel());
         root.add(buildFormPanel());
+        
         return root;
     }
 
@@ -76,8 +78,8 @@ public class LoginFrame extends JFrame {
         c.insets = new Insets(3, 0, 3, 0);
 
         // Header Title & Subtitle
-        JLabel title = new JLabel("Welcome back");
-        title.setFont(new Font("SansSerif", Font.BOLD, 24));
+        JLabel title = new JLabel("Welcome back to MediQueue");
+        title.setFont(new Font("SansSerif", Font.BOLD, 20));
         title.setForeground(new Color(0x111827));
 
         JLabel sub = new JLabel("Sign in with your role and clinic credentials");
@@ -110,6 +112,7 @@ public class LoginFrame extends JFrame {
                 return lbl;
             }
         });
+        
 
         // Password Row with modern Show/Hide toggle button
         btnToggleShow.setPreferredSize(new Dimension(84, 36));

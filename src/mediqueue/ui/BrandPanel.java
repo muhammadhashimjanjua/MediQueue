@@ -50,9 +50,9 @@ public class BrandPanel extends JPanel {
                 int cy = h / 2;
 
                 // Horizontal bar
-                g2.fillRoundRect(cx - crossLen / 2, cy - crossThick / 2, crossLen, crossThick, 3, 3);
+               g2.fillRoundRect(cx - crossLen / 2, cy - crossThick / 2, crossLen, crossThick, 3, 3);
                 // Vertical bar
-                g2.fillRoundRect(cx - crossThick / 2, cy - crossLen / 2, crossThick, crossLen, 3, 3);
+               g2.fillRoundRect(cx - crossThick / 2, cy - crossLen / 2, crossThick, crossLen, 3, 3);
 
                 g2.dispose();
             }
@@ -96,7 +96,8 @@ public class BrandPanel extends JPanel {
         content.add(buildFeaturePill("SLOT", "Conflict-Free Booking", "No double-booked time slots"));
         content.add(Box.createVerticalStrut(8));
         content.add(buildFeaturePill("LIVE", "Live Wait Estimation", "Dynamic queue priority & aging"));
-
+        content.add(Box.createVerticalStrut(8));
+        //content.add(buildFeaturePill("24/7", "Emergency Support", "Instant critical care routing")); 
         add(content, BorderLayout.CENTER);
 
         // Bottom badge
